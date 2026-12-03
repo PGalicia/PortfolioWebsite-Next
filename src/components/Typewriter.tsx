@@ -64,7 +64,7 @@ export default function Typewriter({ words }: Props) {
   return (
     <>
       <span className="sr-only">{words.join(', ')}</span>
-      <span aria-hidden="true" className="min-w-0 flex-1">
+      <span aria-hidden="true" className="col-span-2 row-start-2 min-h-[1lh] min-w-0 sm:flex-1">
         {text}
         <span
           className={`ml-1 inline-block h-[0.8em] w-[0.5em] translate-y-[0.08em] bg-primary ${paused || reduced ? '' : 'animate-blink'}`}
@@ -76,7 +76,7 @@ export default function Typewriter({ words }: Props) {
           onClick={() => setPaused((value) => !value)}
           aria-pressed={paused}
           aria-label={paused ? 'Play typing animation' : 'Pause typing animation'}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center font-crt text-xl leading-none text-muted transition-colors hover:text-primary"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center justify-self-end col-start-2 row-start-1 font-crt text-xl leading-none text-muted transition-colors hover:text-primary"
         >
           <span aria-hidden="true">{paused ? '[ ▶ ]' : '[ ❚❚ ]'}</span>
         </button>

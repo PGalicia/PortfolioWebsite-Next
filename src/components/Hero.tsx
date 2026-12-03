@@ -40,7 +40,7 @@ export default function Hero() {
       </p>
 
       <div
-        className={`${enter} mt-4 flex min-h-[2.6em] items-start gap-3 text-2xl [animation-delay:320ms] sm:min-h-0 md:mt-5 md:text-4xl`}
+        className={`${enter} mt-4 grid grid-cols-[1fr_auto] items-center gap-x-3 text-2xl [animation-delay:320ms] sm:flex sm:items-start sm:gap-3 md:mt-5 md:text-4xl`}
       >
         <span className="shrink-0 font-bold italic">and I&apos;m</span>
         <Typewriter words={TYPEWRITER_TEXTS} />

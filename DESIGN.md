@@ -77,7 +77,7 @@ Never: violet, gradients on UI, more than one accent per element.
 
 - The hero enters once on load (`animate-rise`, staggered 80ms).
 - The hero is one sentence: *Hello. My name is* → name → *I am a* [role chip] → fact clause ("shipping web products since 2019 for …," one size below the hero lines) → *and I'm* + typewriter.
-- The typewriter loops through the phrases, with a `[ ❚❚ ]` pause control (44px, `aria-pressed`) to meet WCAG 2.2.2. The block cursor blinks only while it runs. Under reduced motion it's static and the control is hidden.
+- The typewriter loops through the phrases, with a `[ ❚❚ ]` pause control (44px, `aria-pressed`) to meet WCAG 2.2.2. The block cursor blinks only while it runs. Under reduced motion it's static and the control is hidden. On phones (below `sm`) the typed phrase sits on its own full-width line under "and I'm", with the pause control on the "and I'm" row, so nothing wraps or shifts while it types.
 - Hovers: button lift, tile lift, `>` nudge, art zoom. All are transform-only, 200–300ms.
 - `prefers-reduced-motion`: animations and transitions are effectively off, and the typewriter shows its first phrase.
 - Scrolling: anchor clicks glide (`scroll-behavior: smooth`), but keyboard focus jumps instantly (`html:has(:focus-visible)` sets `auto`).
