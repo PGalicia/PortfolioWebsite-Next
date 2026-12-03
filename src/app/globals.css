@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+
+/* Design tokens. See DESIGN.md. */
+@theme {
+  --color-bg: #0e0e0e;
+  --color-surface: #161616;
+  --color-ink: #ede7dd;
+  --color-muted: #a8a29a;
+  --color-line: rgb(237 231 221 / 0.12);
+  --color-primary: #ff9f29;
+  --color-secondary: #1a4d2e;
+  /* Lighter tint of the forest green, only for small terminal text on dark grounds. */
+  --color-phosphor: #4fbf7a;
+
+  /* Square, terminal-style corners. */
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+
+  --shadow-offset: 0.25rem 0.25rem 0 0 var(--color-secondary);
+  --shadow-offset-lg: 0.5rem 0.5rem 0 0 var(--color-secondary);
+  --shadow-portrait: -0.5rem -0.5rem 0 var(--color-primary), 0.5rem 0.5rem 0 var(--color-secondary);
+
+  --text-shadow-label: 0.15rem 0.15rem 0 var(--color-secondary);
+  --text-shadow-glow: 0 0 14px rgb(255 159 41 / 0.45);
+  --text-shadow-glow-label: 0.15rem 0.15rem 0 var(--color-secondary), 0 0 14px rgb(255 159 41 / 0.4);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slide-up: rise 0.25s ease both;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* VT323: terminal chrome only, never below 18px, never paragraphs. */
+  --font-crt: var(--font-vt323), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-primary) var(--color-bg);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Keyboard focus jumps instantly; mouse and touch anchor clicks still glide. */
+  html:has(:focus-visible) {
+    scroll-behavior: auto;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    background-image: radial-gradient(rgb(229 229 229 / 0.2) 1.45px, transparent 1.45px);
+    background-size: 29px 29px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* CRT scanlines and a soft edge vignette. Static and purely decorative. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.12) 2px 3px),
+      radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.35) 100%);
+  }
+
+  @media (forced-colors: active) {
+    body::after {
+      display: none;
+    }
+  }
+
+  @media print {
+    body::after {
+      display: none;
+    }
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #000;
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Long-form project copy (HTML strings in src/constants/Projects.ts). */
+@layer components {
+  .project-prose {
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .project-prose p {
+    margin-bottom: 1.25rem;
+  }
+  .project-prose strong {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .project-prose a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: text-underline-offset 0.2s;
+  }
+  .project-prose a:hover {
+    text-underline-offset: 7px;
+  }
+  .project-prose ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Project tile art as amber phosphor; it "powers on" to full colour on hover and focus. */
+@utility phosphor {
+  filter: url(#phosphor);
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+
+  :where(.group):hover &,
+  :where(.group):focus-visible & {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The page container: every section shares these left and right edges. */
+@utility wrap {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}

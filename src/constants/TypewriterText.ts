@@ -1,9 +1,9 @@
+// Completes the hero line "and I'm …"
 export const TYPEWRITER_TEXTS = [
-  'am looking for a new job!',
-  'a father of Shiba Inu.',
+  'a proud Shiba Inu dad.',
   'a gaming completionist.',
   'an avid napper.',
-  'a Lakers fanboy.',
-  'am scared of horror movies.',
-  'a pineapple on pizza enthusiast.'
+  'a Lakers fan.',
+  'scared of horror movies.',
+  'pro pineapple on pizza.',
 ]

@@ -14,7 +14,7 @@ export const PROJECTS: ProjectType[] = [
       <p class="mb-4 italic text-sm font-light">Note: This is still an ongoing project and you can see some of the improvements and features I want to add <a class="underline font-bold underline-offset-2" href="https://trello.com/b/fhsavuoY/budget-planner" target="_blank">here</a>.</p>
       `,
     stack: ['ReactJs', 'NextJs', 'Redux', 'Javascript/Typescript', 'ESLint', 'Tailwind CSS/SASS', 'NodeJs', 'ExpressJs', 'GraphQL', 'MongoDB', 'AWS'],
-    images: ['home-page.png', 'wishlist-states.png', 'add-item-modal.png', 'delete-wishlist-popup.png'],
+    images: ['home-page.webp', 'wishlist-states.webp', 'add-item-modal.webp', 'delete-wishlist-popup.webp'],
     githubRepoLinks: [
       {
         text: 'Check Frontend Github Repo',
@@ -43,7 +43,7 @@ export const PROJECTS: ProjectType[] = [
       <p class="mb-6">The app also records all of your answers just to see which villagers you usually pick (aka your favorites)</p>
     `,
     stack: ['ReactJs', 'NextJs', 'Redux', 'Javascript/Typescript', 'ESLint', 'Tailwind CSS/SASS'],
-    images: ['filled-in-board.png', 'empty-board.png', 'modal.png', 'modal-with-hints.png', 'game-stats.png'],
+    images: ['filled-in-board.webp', 'empty-board.webp', 'modal.webp', 'modal-with-hints.webp', 'game-stats.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -65,7 +65,7 @@ export const PROJECTS: ProjectType[] = [
       gods and you filter out boons based which god is selected on top of the modal. Once you're satisfied with your build, you share it by pressing the share button. This essentially copies the url link. </p>
     `,
     stack: ['VueJs', 'NuxtJs', 'Pinia', 'Javascript/Typescript', 'ESLint', 'Tailwind CSS/SASS'],
-    images: ['home-page.png', 'select-build-modal.png', 'home-page-with-build.png'],
+    images: ['home-page.webp', 'select-build-modal.webp', 'home-page-with-build.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -85,7 +85,7 @@ export const PROJECTS: ProjectType[] = [
     description: `<p class="mb-6">The website serves as an inviting gateway into the world of APRL, offering visitors a comprehensive view of the organization and its services.
       Designed as an informative platform, it showcases APRL's mission while highlighting the diverse range of services they provide. Additionally, the site acts as a promotional hub, spotlighting their innovative app and serving as a central point for visitors to connect and engage with the APRL team.</p>`,
     stack: ['ReactJs', 'Redux', 'HTML5', 'CSS/SASS'],
-    images: ['home-page.png'],
+    images: ['home-page.webp'],
     demoLink: {
       text: 'Visit Site',
       link: 'https://aprl.la/'
@@ -102,7 +102,7 @@ export const PROJECTS: ProjectType[] = [
       <p class="mb-4 italic text-sm">Note: As of December 2023, this is a proof of concept and would want to expand on it in the future.</p>
       `,
     stack: ['ReactJs', 'Redux', 'NodeJs', 'ExpressJs', 'HTML5', 'CSS/SASS', 'SQLite', 'Sequelize', 'Jest', 'Webpack'],
-    images: ['home-page.png', 'view-event-page.png', 'edit-event-page.png', 'reassign-item-page.png', 'create-event-page.png'],
+    images: ['home-page.webp', 'view-event-page.webp', 'edit-event-page.webp', 'reassign-item-page.webp', 'create-event-page.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -125,7 +125,7 @@ export const PROJECTS: ProjectType[] = [
       cocktail(s) that the user can <i>ALMOST</i> make.</p>
       `,
     stack: ['ReactJs', 'Redux', 'HTML5', 'CSS/SASS', 'Webpack'],
-    images: ['home-page.png', 'filtered-result-page.png'],
+    images: ['home-page.webp', 'filtered-result-page.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -156,7 +156,7 @@ export const PROJECTS: ProjectType[] = [
       <p class="mb-6">In addition, when users press a link, a modal will pop <i>(as shown below)</i> that displays relevant information such as contact information and location of the resource.</p>
       `,
     stack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'JQuery'],
-    images: ['home-page.png', 'category-page.png', 'modal.png'],
+    images: ['home-page.webp', 'category-page.webp', 'modal.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -172,7 +172,7 @@ export const PROJECTS: ProjectType[] = [
     description: `<p class="mb-6">An pseudo-e-commerce website that allows users to “buy” mechanical keyboards.</p>
       <p class="mb-6"><strong>How It Works</strong>: Similar to other e-commerce websites, the website displays our product and allow users to buy them by specifying which product they want to buy and after they input their personal information <i>(i.e. billing and shipping address)</i>. Users will then be presented a receipt, signifying that they have bought the product.</p>`,
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Java', 'JDBC', 'MySQL', 'Apache Tomcat'],
-    images: ['home.jpg'],
+    images: ['home.webp'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',
@@ -191,7 +191,7 @@ export const PROJECTS: ProjectType[] = [
       <p class="mb-4 italic text-sm">Note: More details about each character and mechanic of the game can be found @ <a class="underline font-thin hover:font-bold underline-offset-2" href="https://github.com/PGalicia/Seance" target="_blank">Github Repo</a></p>
       `,
     stack: ['Lua', 'Love2D', 'Tiled', 'Aseprite'],
-    images: ['game-photo.png', 'character-models.gif'],
+    images: ['game-photo.webp', 'character-models.gif'],
     githubRepoLinks: [
       {
         text: 'Check Github Repo',

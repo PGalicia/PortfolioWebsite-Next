@@ -1,160 +1,63 @@
-/**
- * Imports
- */
-// React
-import { useDispatch } from 'react-redux'
-
-// Redux
-import { AppDispatch } from '@/redux/store'
-import { openModal } from '@/redux/features/modalSlice'
-
-// Types
-import type { ProjectGridTileType } from '@/types/ProjectType'
-import type { DefaultPropType } from '@/types/DefaultPropType'
-
-// Components
 import Image from 'next/image'
+import Link from 'next/link'
 
-// Styles
-import styles from '@/styles/componentProjectTile.module.scss'
+import type { ProjectTileConfig } from '@/constants/ProjectTiles'
+import type { ProjectType } from '@/types/ProjectType'
 
-interface ProjectTilePropType extends DefaultPropType {
-  project: ProjectGridTileType
+type Props = {
+  project: ProjectType
+  tile: ProjectTileConfig
 }
 
-export default function ProjectTile({ project, className = '' }: ProjectTilePropType) {
-  /**
-   * Redux
-   */
-  const dispatch = useDispatch<AppDispatch>()
+// Matches each tier's rendered art width (tier 2 art is 130% of a ~420px tile).
+const sizesByTier = {
+  1: '(min-width: 768px) 340px, 80vw',
+  2: '(min-width: 768px) 560px, 130vw',
+  3: '(min-width: 768px) 120px, 30vw',
+  4: '(min-width: 768px) 80px, 20vw',
+} as const
 
-  /**
-   * Constants
-   */
-  const {
-    id,
-    name,
-    category,
-    tier
-  } = project
-
-  /**
-   * Methods
-   */
-  function containerClasses() {
-    const allClasses = [
-      className,
-      styles['c-projectTile'],
-      styles[`c-projectTile--${id}`],
-      'relative',
-      'p-4',
-      'rounded',
-      'cursor-pointer',
-      'text-white',
-      'overflow-hidden'
-    ]
-
-    if (tier === 4) {
-      allClasses.push('h-auto aspect-square')
-    }
-
-    return allClasses.join(' ')
-  }
-
-  function imgClasses () {
-    const centerImage = styles['c-projectTile__image--centerImage']
-    const centerImageHorizontal = styles['c-projectTile__image--centerImage--horizontal']
-
-    const allClasses = [
-      'absolute'
-    ]
-
-    if (tier === 3) {
-      allClasses.push(centerImageHorizontal, 'w-auto', 'left-1/2', '-translate-x-1/2')
-    } else if (tier === 4) {
-      allClasses.push(centerImage, 'h-auto', 'top-1/2', 'left-1/2', '-translate-x-1/2', '-translate-y-1/2')
-    } else if (id === 'nook-doku') {
-      allClasses.push('w-4/5', 'right-0', '-bottom-1-2')
-    } else if (id === 'boolder') {
-      allClasses.push('w-[140%]', '-right-6', '-bottom-2', 'max-w-none')
-    } else if (id === 'wisely') {
-      allClasses.push('w-3/5', 'right-8', '-bottom-1-2')
-    }
-
-    return allClasses.join(' ')
-  }
-
-  function imageHeight() {
-    switch (id) {
-      case 'boolder-cms':
-        return '611'
-      case 'boolder':
-        return '500'
-      case 'cocktail-finder':
-        return '927'
-      case 'event-planner':
-        return '682'
-      case 'nook-doku':
-        return '534'
-      case 'seance':
-        return '174'
-      case 'uci':
-        return '491'
-      case 'wisely':
-        return '800'
-      default:
-        return '300'
-    }
-  }
-
-  function imageWidth() {
-    switch (id) {
-      case 'boolder-cms':
-        return '640'
-      case 'boolder':
-        return '1200'
-      case 'cocktail-finder':
-        return '830'
-      case 'event-planner':
-      case 'nook-doku':
-        return '800'
-      case 'seance':
-        return '120'
-      case 'uci':
-        return '439'
-      case 'wisely':
-        return '623'
-      default:
-        return '300'
-    }
-  }
+export default function ProjectTile({ project, tile }: Props) {
+  const { id, name, category } = project
+  const { tier, logo, logoClass = '' } = tile
+  const isFeature = tier <= 2
 
   return (
-    <div
-      className={containerClasses()}
-      title={name}
-      onClick={() => dispatch(openModal(id))}
+    <Link
+      href={`/projects/${id}`}
+      scroll={false}
+      aria-label={isFeature ? undefined : `${name}, ${category}`}
+      className="group relative block h-full overflow-hidden rounded-md border-2 border-primary/25 bg-bg p-4 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-primary hover:shadow-offset-lg focus-visible:border-primary md:p-5"
     >
-      {/* Name & Category */}
-      {tier < 3 &&
-        <>
-          <div className="text-2xl md:text-3xl font-bold">
-            {name}
-          </div>
-          <div v-if="tier < 3" className="text-sm font-mono uppercase">
-            {category}
-          </div>
-        </>
-      }
+      {isFeature && (
+        <div className="relative z-10">
+          <h3 className="text-2xl leading-tight font-bold text-primary text-shadow-glow md:text-3xl">{name}</h3>
+          <p className="mt-1 font-crt text-lg leading-none text-phosphor uppercase">{category}</p>
+        </div>
+      )}
 
-      {/* Image */}
       <Image
-        className={imgClasses()}
         src={`/images/projects/logo/${id}.png`}
-        alt={name}
-        width={imageWidth()}
-        height={imageHeight()}
+        alt=""
+        width={logo.width}
+        height={logo.height}
+        sizes={sizesByTier[tier]}
+        className={
+          isFeature
+            ? `phosphor absolute h-auto max-w-none group-hover:scale-[1.03] ${logoClass}`
+            : 'phosphor absolute inset-0 m-auto h-auto max-h-[68%] w-auto max-w-[68%] object-contain group-hover:scale-[1.06]'
+        }
       />
-    </div>
+
+      {/* Small tiles show no name, so reveal an "executable" label on hover and focus. */}
+      {!isFeature && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 z-10 translate-y-full bg-black/85 px-1.5 py-1 text-center font-crt text-lg leading-none break-words text-primary uppercase opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+        >
+          {name}
+        </span>
+      )}
+    </Link>
   )
 }

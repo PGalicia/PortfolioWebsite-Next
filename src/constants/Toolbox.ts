@@ -72,10 +72,23 @@ export const TOOLBOX: ToolboxType[] = [
     ]
   },
   {
+    title: 'AI',
+    list: [
+      {
+        skill: 'Claude Code',
+        isPro: true
+      }
+    ]
+  },
+  {
     title: 'Others',
     list: [
       {
         skill: 'Git/Github',
+        isPro: true
+      },
+      {
+        skill: 'LaunchDarkly',
         isPro: true
       },
       {
